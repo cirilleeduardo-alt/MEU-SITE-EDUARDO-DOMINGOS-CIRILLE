@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Descrição Especial com Álbum</title>
+    <style>
+        /* Cores e Fundo */
+        
+        body {
+            margin: 0;
+            padding: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('FB_IMG_17814575437134704.jpg');
+            background-repeat: repeat;
+            overflow-x: hidden;
+            text-align: center;
+        }
+        /* Cartão Principal (Painel) */
+        
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+            animation: surgir 1.5s ease-out;
+        }
+        /* Foto de Perfil principal */
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #ff4081;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+        }
+        /* Nome e Idade */
+        
+        h1 {
+            color: #ff4081;
+            font-size: 2.2rem;
+            margin: 0;
+        }
+        
+        .age-info {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        /* Painel de Qualidades (Lista) */
+        
+        .info-panel {
+            background-color: #fff5fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: left;
+            margin-bottom: 25px;
+            border: 1px solid #ffe1f0;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+            color: #444;
+            margin: 10px 0;
+        }
+        
+        .info-icon {
+            font-size: 1.3rem;
+            margin-right: 12px;
+        }
+        /* Título do Álbum */
+        
+        h2 {
+            color: #ff4081;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        /* Painel de Álbum de Fotos (Grelha) */
+        
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .album-item {
+            width: 100%;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+        
+        .album-item:hover {
+            transform: scale(1.1);
+            z-index: 12;
+            border-color: #ff4081;
+        }
+        /* Descrição do Botão */
+        
+        .btn-desc {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+        /* Botão */
+        
+        .btn {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+        }
+        
+        .btn:hover {
+            background-color: #e91e63;
+            transform: scale(1.05);
+        }
+        /* Animações */
+        
+        @keyframes surgir {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ff4081;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: subir linear infinite;
+        }
+        
+        @keyframes subir {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <!-- Foto de Perfil Principal -->
+        <img class="profile-img" src="FB_IMG_17814578117252459.jpg" alt="Foto Principal">
+
+        <h1>O Meu Amor</h1>
+
+        <!-- Painel de Nascimento e Idade Atual -->
+        <div class="age-info">
+            🎂 Nasceu a: <span id="data-nascimento">20/06/2004</span> <br> ✨ Idade Atual: <span id="idade-calculada">
+                A calcular...</span> anos
+        </div>
+
+        <!-- Painel com as Qualidades -->
+        <div class="info-panel">
+            <div class="info-item"><span class="info-icon">🍕</span> Passatempo: Comer as minhas batatas fritas.</div>
+            <div class="info-item"><span class="info-icon">⚡</span> Superpoder: Fazer o meu coração correr maratonas.</div>
+            <div class="info-item"><span class="info-icon">❤️</span> Nível de amor: Maior do que a Wi-Fi com sinal cheio!</div>
+        </div>
+
+        <div class="card">
+            <h1>🎉 Parabéns! 🎂</h1>
+            <p>Hoje é o teu dia especial!</p>
+            <p>Que o teu dia seja cheio de amor, sorrisos e muitos momentos felizes.</p>
+
+            <!-- Descrição adicionada aqui -->
+            <p class="btn-desc">Clica abaixo para receberes um abraço virtual:</p>
+            <button class="btn" onclick="criarMaisCoracoes()"> ❤️ 
+             <a style="text-decoration: none;" >Meu amor,Quero que saibas o quanto és importante para mim.
+                 Desde que entraste na minha vida, tudo ganhou mais cor, 
+                 mais alegria e mais sentido. O teu sorriso é o meu momento favorito
+                  do dia e o teu abraço é o lugar onde me sinto mais seguro.
+                  Agradeço por cada conversa, por cada risada partilhada e por seres exatamente assim,
+                   uma pessoa tão especial. O meu coração é teu e o meu amor por ti cresce um bocadinho 
+                   mais todos os dias.Amo-te muito! ❤️
+
+        </a></button>
+        </div>
+
+
+
+        <!-- Álbum de Fotos -->
+        <h2>📸 Os Nossos Momentos</h2>
+        <div class="album-grid">
+            <img class="album-item" src="FB_IMG_17814576310643692.jpg" alt="Foto 1">
+            <img class="album-item" src="FB_IMG_17814576982827561.jpg" alt="Foto 2">
+            <img class="album-item" src="FB_IMG_17814577349596669.jpg" alt="Foto 3">
+        </div>
+        <div class="album-grid">
+            <img class="album-item" src="FB_IMG_17814578117252459.jpg" alt="Foto 1">
+            <img class="album-item" src="FB_IMG_17814600064404970.jpg" alt="Foto 2">
+            <img class="album-item" src="FB_IMG_17814575437132463.jpg" alt="Foto 3">
+        </div>
+        <p class="btn-desc">Clica para veres o quanto eu te amo:</p>
+        <a style="text-decoration: none;" ; href=" slider1.html " class=" btn " onclick="criarMaisCoracoes() "> Amor! ❤️</a>
+        <a class="btn " style="text-decoration: none; ; " href="slider.html ">Ver Fotos</a>
+    </div>
+
+
+
+    <!-- Código dos Corações e cálculo automático da Idade -->
+    <script>
+        // --- FUNÇÃO PARA CALCULAR A IDADE AUTOMATICAMENTE ---
+        function calcularIdade(ano, mes, dia) {
+            const hoje = new Date();
+            const nascimento = new Date(ano, mes - 1, dia); // Meses começam do 0 em JS
+
+            let idade = hoje.getFullYear() - nascimento.getFullYear();
+            const diferencaMes = hoje.getMonth() - nascimento.getMonth();
+
+            // Ajusta a idade se ainda não fez anos este ano
+            if (diferencaMes < 0 || (diferencaMes === 0 && hoje.getDate() < nascimento.getDate())) {
+                idade--;
+            }
+            return idade;
+        }
+
+        // ALERTA: Muda os números abaixo para a data de nascimento real (Ano, Mês, Dia)
+        const anoNasc = 2005;
+        const mesNasc = 6;
+        const diaNasc = 20;
+
+        // Atualiza os textos no site
+        document.getElementById('data-nascimento').innerText = `${diaNasc.toString().padStart(2, '0')}/${mesNasc.toString().padStart(2, '0')}/${anoNasc}`;
+        document.getElementById('idade-calculada').innerText = calcularIdade(anoNasc, mesNasc, diaNasc);
+
+
+        // --- ANIMAÇÃO DOS CORAÇÕES ---
+        function criarCoracao() {
+            const coracao = document.createElement('div');
+            coracao.classList.add('heart');
+            coracao.innerText = '❤️';
+            coracao.style.left = Math.random() * 100 + "vw ";
+            const tamanho = Math.random() * 20 + 10;
+            coracao.style.fontSize = tamanho + "px ";
+            const duracao = Math.random() * 3 + 2;
+            coracao.style.animationDuration = duracao + "s ";
+            coracao.style.opacity = Math.random() * 0.5 + 0.5;
+            document.body.appendChild(coracao);
+            setTimeout(() => {
+                coracao.remove();
+            }, duracao * 1000);
+        }
+        setInterval(criarCoracao, 300);
+
+        function criarMaisCoracoes() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(criarCoracao, i * 100);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
+
+</html>
