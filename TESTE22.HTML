@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💫 História com Editor 💫</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI, Poppins, sans-serif
+        }
+        
+        :root {
+            --gold: #f7d67a;
+            --rose: #ff8a9b;
+            --dark: #0c0508;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+        
+        body {
+            background: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        /* layout */
+        
+        .wrapper {
+            display: flex;
+        }
+        /* editor */
+        
+        .editor {
+            width: 300px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #111;
+            padding: 15px;
+            overflow: auto;
+            border-right: 1px solid #333;
+        }
+        
+        .editor h2 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .editor textarea,
+        .editor input {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            background: #222;
+            color: #fff;
+        }
+        
+        .editor button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .apply {
+            background: var(--rose)
+        }
+        
+        .reset {
+            background: #444;
+            color: #fff
+        }
+        /* site */
+        
+        .content {
+            margin-left: 320px;
+            padding: 20px;
+            width: 100%;
+        }
+        
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: transparent;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+            -webkit-background-clip: text;
+        }
+        
+        .section {
+            margin-top: 40px;
+            padding: 20px;
+            background: var(--glass);
+            border-radius: 20px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+        
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- EDITOR -->
+    <div class="editor">
+        <h2>⚙️ Editor</h2>
+
+        <label>Mensagem</label>
+        <textarea id="msgInput"></textarea>
+
+        <label>Data (YYYY-MM-DD)</label>
+        <input id="dateInput" type="date" />
+
+        <label>Fotos (uma por linha)</label>
+        <textarea id="photosInput"></textarea>
+
+        <button class="apply" onclick="apply()">Aplicar</button>
+        <button class="reset" onclick="resetData()">Reset</button>
+    </div>
+
+    <!-- SITE -->
+    <div class="content">
+
+        <section class="hero">
+            <h1 id="title">💫 A Nossa História 💫</h1>
+            <p id="msg"></p>
+        </section>
+
+        <section class="section">
+            <h2>⏳ Contador</h2>
+            <p id="count"></p>
+        </section>
+
+        <section class="section">
+            <h2>📸 Fotos</h2>
+            <div class="gallery" id="gallery"></div>
+        </section>
+
+    </div>
+
+    <script>
+        /* ================= DADOS BASE ================= */
+        const DEFAULT = {
+            msg: "Cada dia contigo é especial 💕",
+            date: "2025-12-25",
+            photos: ["foto1.jpg", "foto2.jpg", "foto3.jpg"]
+        };
+
+        let data = JSON.parse(localStorage.getItem("site")) || DEFAULT;
+
+        /* ================= LOAD ================= */
+        function load() {
+            document.getElementById("msg").innerText = data.msg;
+
+            document.getElementById("msgInput").value = data.msg;
+            document.getElementById("dateInput").value = data.date;
+            document.getElementById("photosInput").value = data.photos.join("\n");
+
+            /* gallery */
+            const g = document.getElementById("gallery");
+            g.innerHTML = "";
+            data.photos.forEach(p => {
+                const img = document.createElement("img");
+                img.src = p;
+                g.appendChild(img);
+            });
+        }
+        load();
+
+        /* ================= CONTADOR ================= */
+        function update() {
+            const diff = new Date(data.date) - new Date();
+            if (diff <= 0) return;
+
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor(diff / 3600000 % 24);
+            const m = Math.floor(diff / 60000 % 60);
+            const s = Math.floor(diff / 1000 % 60);
+
+            document.getElementById("count").innerText =
+                `${d}d ${h}h ${m}m ${s}s`;
+        }
+        setInterval(update, 1000);
+        update();
+
+        /* ================= APPLY ================= */
+        function apply() {
+
+            data.msg = document.getElementById("msgInput").value;
+            data.date = document.getElementById("dateInput").value;
+
+            data.photos = document.getElementById("photosInput")
+                .value.split("\n").filter(x => x.trim() !== "");
+
+            localStorage.setItem("site", JSON.stringify(data));
+            load();
+            alert("Atualizado!");
+        }
+
+        /* ================= RESET ================= */
+        function resetData() {
+            localStorage.removeItem("site");
+            location.reload();
+        }
+    </script>
+
+</body>
+
+</html>
